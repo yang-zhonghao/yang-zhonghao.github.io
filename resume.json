@@ -1,0 +1,39 @@
+{
+  "education": [
+    {
+      "institution": "University of Canterbury",
+      "degree": "PhD in Mathematics",
+      "period": "2026–Present"
+    },
+    {
+      "institution": "University of Canterbury",
+      "degree": "MMathSci (Endorsement: Statistics)",
+      "period": "2024–2026"
+    },
+    {
+      "institution": "The University of Manchester",
+      "degree": "MSc Applied Mathematics",
+      "period": "2017–2018"
+    },
+    {
+      "institution": "University of Shanghai for Science and Technology",
+      "degree": "BSc in Mathematics and Applied Mathematics",
+      "period": "2013–2017"
+    }
+  ],
+  "workExperience": [
+    {
+      "role": "Software Engineer",
+      "employer": "Ericsson",
+      "location": "Shanghai, China",
+      "period": "2020–2024",
+      "description": "Developed and maintained C++ and Python microservices for Ericsson’s 5G Service-Based Architecture"
+    },
+    {
+      "role": "Software Engineer",
+      "employer": "Anyang Hengyu Network Technology Co. Ltd",
+      "location": "Anyang, China",
+      "period": "2018–2019"
+    }
+  ]
+}
