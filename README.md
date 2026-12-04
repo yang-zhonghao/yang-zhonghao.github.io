@@ -1,62 +1,62 @@
-# Zhonghao Yang 个人网站维护手册
+# Zhonghao Yang's personal website
 
-网站使用 React 和 Vite。About、Resume、Publications 和 Talks 各有独立的 HTML 入口，共用导航与样式。
+This website uses React and Vite. About, Resume, Papers, and Talks each have their own HTML entry point and share the same navigation and styles.
 
-## 本地运行
+## Run locally
 
-安装 Node.js 24 LTS（含 npm）。在这个网站仓库的根目录运行：
+Install Node.js 24 LTS, which includes npm. From the website repository root, run:
 
 ```sh
 npm ci
 npm run dev
 ```
 
-打开终端显示的地址，默认是 `http://localhost:5173/`。修改 JSX、CSS 或 JSON 后，开发服务器会更新页面。用 `Ctrl+C` 停止服务。
+Open the URL shown in the terminal, usually `http://localhost:5173/`. The development server refreshes the site when you edit JSX, CSS, or JSON files. Press `Ctrl+C` to stop it.
 
-发布前可以本地预览生产构建：
+To check the production build before publishing, run:
 
 ```sh
 npm run build
 npm run preview
 ```
 
-构建产物在 `dist/`，预览的默认地址是 `http://localhost:4173/`。
+Vite writes the build to `dist/`. The preview is available at `http://localhost:4173/` by default.
 
-## 更新内容
+## Update content
 
-| 页面 | 编辑文件 | 内容字段 |
+| Page | File to edit | Content |
 | --- | --- | --- |
-| About | [src/pages/about.jsx](src/pages/about.jsx) | 博士生简介、导师链接、GitHub 和 LinkedIn 图标、照片位 |
-| Resume | [resume.json](resume.json) | `education` 每项填 `degree`、`institution`、`period`。 `workExperience` 每项填 `role`、`employer`、`location`、`period`，可选 `description`。 |
-| Publications | [publications.json](publications.json) | `publications` 每项填 `title`、`authors`（姓名数组）、`venue`、`year`，可选 `url`。 |
-| Talks | [talks.json](talks.json) | `talks` 每项填 `title`、`event`、`location`、`date`，可选 `eventUrl`、`programmeUrl`、`slidesUrl`。日期用 `YYYY-MM-DD`。 |
+| About | [src/pages/about.jsx](src/pages/about.jsx) | PhD introduction, supervisor links, GitHub and LinkedIn links, and portrait. |
+| Resume | [resume.json](resume.json) | Each `education` entry has a `degree`, `institution`, and `period`. Each `workExperience` entry has a `role`, `employer`, `location`, `period`, and optional `description`. |
+| Papers | [papers.json](papers.json) | Each `papers` entry has a `title`, `authors` (an array of names), `venue`, `year`, and optional `url`. |
+| Talks | [talks.json](talks.json) | Each `talks` entry has a `title`, `event`, `location`, and `date` in `YYYY-MM-DD` format. `eventUrl`, `programmeUrl`, and `slidesUrl` are optional. |
 
-Resume 和 Publications 按 JSON 中的顺序显示。Talks 按年分组，并把最近的报告排在最前面。Publications 的 `publications` 数组留为 `[]` 时，页面会显示当前没有条目。
+Resume and Papers entries appear in the order given in their JSON files. Talks are grouped by year, with the most recent talks first. If the `papers` array is empty, the Papers page displays “No papers listed yet” when enabled.
 
-要加照片，把文件放在 `public/` 下，在 About 的 `portrait` 容器中放入例如 `<img src="/portrait.jpg" alt="Zhonghao Yang" />`，并移除容器上的 `aria-hidden`。
+To add a portrait, place the image in `public/`. Add an image such as `<img src="/portrait.jpg" alt="Zhonghao Yang" />` inside the About page's `portrait` container and remove `aria-hidden` from that container.
 
-## 显示或隐藏 Publications
+## Show or hide Papers
 
-在 [site-pages.js](site-pages.js) 中只改 Publications 这一行。行首加 `//` 后，所有页面的导航都会隐藏该入口，生产构建也会省略这个页面。去掉 `//` 后即可恢复。线上状态随下一次发布更新。
+In [site-pages.js](site-pages.js), add `//` at the start of the Papers entry to hide it from every page's navigation and omit it from the production build. Remove `//` to restore it. The live site updates on the next deployment.
 
 ```js
-// { id: "publications", label: "Publications", file: "publications.html" },
+// { id: "papers", label: "Papers", file: "papers.html" },
 ```
 
-## 换配色
+## Change the colour palette
 
-只编辑 [styles.css](styles.css) 最上面的三项。边框和浅色区域会由它们自动混合生成。
+Edit the three variables at the top of [styles.css](styles.css). The site blends these colours to produce borders and tinted backgrounds.
 
-| 颜色 | CSS 变量 | 用途 |
+| Colour | CSS variable | Used for |
 | --- | --- | --- |
-| 主色 | `--primary` | 标题、正文、图标 |
-| 副色 | `--secondary` | 页面背景 |
-| 点缀色 | `--accent` | 链接、当前导航、列表标记 |
+| Primary | `--primary` | Headings, body text, and icons |
+| Secondary | `--secondary` | Page background |
+| Accent | `--accent` | Links, the active navigation item, and list markers |
 
-## 发布到 GitHub Pages
+## Deploy to GitHub Pages
 
-1. 打开这个仓库的 **Settings → Pages**，在 **Build and deployment → Source** 选 **GitHub Actions**。
-2. 在本地运行 `npm run build`，然后把改动提交并推送到 `main`。把源码、`package-lock.json` 和 [部署工作流](.github/workflows/deploy.yml) 一起提交。`dist/` 由工作流生成。
-3. 到 GitHub 的 **Actions** 标签查看 **Deploy to GitHub Pages**。部署成功后打开 [yang-zhonghao.github.io](https://yang-zhonghao.github.io/)。
+1. In the GitHub repository, open **Settings → Pages**. Under **Build and deployment → Source**, select **GitHub Actions**.
+2. Run `npm run build` locally, then commit and push the changes to `main`. Include the source files, `package-lock.json`, and the [deployment workflow](.github/workflows/deploy.yml). The workflow generates `dist/`.
+3. In the **Actions** tab, check **Deploy to GitHub Pages**. Once it succeeds, open [yang-zhonghao.github.io](https://yang-zhonghao.github.io/).
 
-以后每次推送到 `main` 都会重新构建并发布。也可以在 **Actions → Deploy to GitHub Pages** 使用 **Run workflow** 手动发布。
+Every push to `main` builds and deploys the site. To deploy manually, open **Actions → Deploy to GitHub Pages** and select **Run workflow**.
