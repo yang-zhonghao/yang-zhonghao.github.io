@@ -1,5 +1,5 @@
 import { papers } from "../../papers.json";
-import { ContentPage, renderPage } from "../site.jsx";
+import { ContentLink, ContentPage, renderPage } from "../site.jsx";
 
 renderPage("papers", (
   <ContentPage title="Papers">
@@ -13,7 +13,7 @@ renderPage("papers", (
             <p>{authors.join(", ")}</p>
             <p>{venue}</p>
             <p className="entry-date">{year}</p>
-            {url && <a href={url}>Read paper</a>}
+            {url && <ContentLink href={url}>Read paper</ContentLink>}
           </li>
         ))}
       </ul>

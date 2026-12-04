@@ -1,5 +1,5 @@
 import { talks } from "../../talks.json";
-import { ContentPage, renderPage } from "../site.jsx";
+import { ContentLink, ContentPage, renderPage } from "../site.jsx";
 
 const dateFormat = new Intl.DateTimeFormat("en-NZ", {
   dateStyle: "long",
@@ -25,9 +25,9 @@ function Talk({ talk }) {
         <strong>{title}</strong>. {event}, {location}, <time dateTime={date}>{dateFormat.format(new Date(date))}</time>.
       </p>
       <div className="entry-links">
-        {eventUrl && <a href={eventUrl}>Event</a>}
-        {programmeUrl && <a href={programmeUrl}>Programme</a>}
-        {slidesUrl && <a href={slidesUrl}>Slides</a>}
+        {eventUrl && <ContentLink href={eventUrl}>Event</ContentLink>}
+        {programmeUrl && <ContentLink href={programmeUrl}>Programme</ContentLink>}
+        {slidesUrl && <ContentLink href={slidesUrl}>Slides</ContentLink>}
       </div>
     </li>
   );

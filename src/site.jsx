@@ -21,6 +21,10 @@ function SiteHeader({ current }) {
   );
 }
 
+export function ContentLink(props) {
+  return <a {...props} target="_blank" rel="noopener" />;
+}
+
 export function ContentPage({ title, children }) {
   return (
     <main id="main" className="wrap page">
