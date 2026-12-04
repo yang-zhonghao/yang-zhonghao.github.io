@@ -24,7 +24,7 @@ renderPage("about", (
 
       <div className="bio">
         <p>My research focuses on Bayesian optimal experimental design for inverse problems, particularly parameter estimation and filtering in stochastic systems.</p>
-        <p>I am supervised by <a href="https://www.math.canterbury.ac.nz/~p.wacker/">Philipp Wacker</a> and <a href="https://profiles.canterbury.ac.nz/elena-moltchanova">Elena Moltchanova</a>.</p>
+        <p>I am supervised by <a href="https://profiles.canterbury.ac.nz/philipp-wacker">Philipp Wacker</a> and <a href="https://profiles.canterbury.ac.nz/elena-moltchanova">Elena Moltchanova</a>.</p>
       </div>
     </div>
     {/* When adding a portrait, remove aria-hidden and give the image alt text. */}
