@@ -25,9 +25,17 @@ renderPage("about", (
       <div className="bio">
         <p>My research focuses on Bayesian optimal experimental design for inverse problems, particularly parameter estimation and filtering in stochastic systems.</p>
         <p>I am supervised by <ContentLink href="https://profiles.canterbury.ac.nz/philipp-wacker">Philipp Wacker</ContentLink> and <ContentLink href="https://profiles.canterbury.ac.nz/elena-moltchanova">Elena Moltchanova</ContentLink>.</p>
+        <h2>Research interests</h2>
+        <ul>
+          <li>Bayesian statistics</li>
+          <li>Optimal experimental design</li>
+          <li>Stochastic processes</li>
+          <li>Bayesian filtering and data assimilation</li>
+        </ul>
       </div>
     </div>
-    {/* When adding a portrait, remove aria-hidden and give the image alt text. */}
-    <div className="portrait" aria-hidden="true"></div>
+    <div className="portrait">
+      <img src="/UC_good.jpg" alt="Zhonghao Yang" width="960" height="1490" />
+    </div>
   </main>
 ));
